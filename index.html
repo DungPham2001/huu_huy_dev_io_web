@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HuuHuyDevIO | Sân chơi giải trí</title>
+  <meta name="description" content="HuuHuyDevIO — sân chơi giải trí nhỏ với vòng quay may mắn, mini game và câu đố vui.">
+  <meta name="theme-color" content="#0c0e1a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <header class="top">
+    <div class="wrap top__bar">
+      <a href="#top" class="brand"><img src="favicon.svg" alt="" width="34" height="34"><span>HuuHuy<b>Dev</b>IO</span></a>
+      <nav class="nav" aria-label="Chính">
+        <a href="#quay">Vòng quay</a>
+        <a href="#game">Mini game</a>
+        <a href="#do-vui">Đố vui</a>
+        <a href="#ve">Giới thiệu</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="quay">
+      <div class="hero__text">
+        <p class="tag"><span class="dot"></span>Giải trí · Mở là chơi</p>
+        <h1>Bấm nút,<br><span class="glow">quay một vòng,</span><br>vui một chút.</h1>
+        <p class="lead">HuuHuyDevIO là sân chơi giải trí nhỏ: không cần đăng ký, không quảng cáo. Để vòng quay chọn giúp bạn nên làm gì, rồi thử vài mini game hoặc câu đố vui.</p>
+        <div class="actions">
+          <a class="btn" href="#game">Chơi ngay</a>
+          <a class="btn btn--ghost" href="#do-vui">Giải đố</a>
+        </div>
+        <ul class="stats" aria-label="Có gì ở đây">
+          <li><b>3</b><span>mini game</span></li>
+          <li><b>12</b><span>câu đố vui</span></li>
+          <li><b>0đ</b><span>miễn phí</span></li>
+        </ul>
+      </div>
+
+      <div class="cabinet">
+        <div class="cabinet__screen">
+          <div class="wheel-box">
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="wheel" id="wheel" aria-hidden="true">
+              <span style="--i:0">Phim</span>
+              <span style="--i:1">Cờ caro</span>
+              <span style="--i:2">Đố vui</span>
+              <span style="--i:3">Âm nhạc</span>
+              <span style="--i:4">Phản xạ</span>
+              <span style="--i:5">Lật hình</span>
+            </div>
+            <button class="spin" id="spin">QUAY</button>
+          </div>
+          <p class="wheel-result" id="wheel-result" aria-live="polite">Hôm nay làm gì? Bấm <b>QUAY</b> để vòng quay chọn giúp.</p>
+          <a class="wheel-go" id="wheel-go" href="#game" hidden>Đi tới →</a>
+        </div>
+        <div class="cabinet__base" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div><span>MINI GAME</span><span>CÂU ĐỐ</span><span>VÒNG QUAY</span><span>THƯ GIÃN</span><span>MINI GAME</span><span>CÂU ĐỐ</span><span>VÒNG QUAY</span><span>THƯ GIÃN</span></div>
+      <div><span>MINI GAME</span><span>CÂU ĐỐ</span><span>VÒNG QUAY</span><span>THƯ GIÃN</span><span>MINI GAME</span><span>CÂU ĐỐ</span><span>VÒNG QUAY</span><span>THƯ GIÃN</span></div>
+    </div>
+
+    <section class="section wrap" id="game">
+      <div class="head">
+        <p class="label">// 01 · Mini game</p>
+        <h2>Ba trò nhỏ, <span class="glow">chơi trong một phút.</span></h2>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Chọn trò chơi">
+        <button role="tab" id="tab-reflex" aria-controls="panel-reflex" aria-selected="true">⚡ Phản xạ</button>
+        <button role="tab" id="tab-ttt" aria-controls="panel-ttt" aria-selected="false" tabindex="-1">✕○ Cờ caro</button>
+        <button role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">🃏 Lật hình</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-reflex" aria-labelledby="tab-reflex">
+        <div class="panel__info">
+          <h3>Đo phản xạ</h3>
+          <p>Bấm vào ô khi nó chuyển sang màu xanh. Bấm sớm là tính lại từ đầu.</p>
+          <dl class="score">
+            <div><dt>Lần này</dt><dd id="reflex-last">—</dd></div>
+            <div><dt>Tốt nhất</dt><dd id="reflex-best">—</dd></div>
+          </dl>
+        </div>
+        <button class="reflex" id="reflex" data-state="idle">
+          <strong id="reflex-title">Bấm để bắt đầu</strong>
+          <small id="reflex-sub">Dùng chuột, chạm hoặc phím Space</small>
+        </button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-ttt" aria-labelledby="tab-ttt" hidden>
+        <div class="panel__info">
+          <h3>Cờ caro 3×3</h3>
+          <p>Bạn đi <b class="x">✕</b>, máy đi <b class="o">○</b>. Ai có ba ô thẳng hàng trước thì thắng.</p>
+          <dl class="score">
+            <div><dt>Bạn</dt><dd id="ttt-you">0</dd></div>
+            <div><dt>Hòa</dt><dd id="ttt-draw">0</dd></div>
+            <div><dt>Máy</dt><dd id="ttt-cpu">0</dd></div>
+          </dl>
+          <p class="status" id="ttt-status" aria-live="polite">Tới lượt bạn.</p>
+          <button class="btn btn--ghost" id="ttt-reset">Ván mới</button>
+        </div>
+        <div class="ttt" id="ttt" role="grid" aria-label="Bàn cờ"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-memory" aria-labelledby="tab-memory" hidden>
+        <div class="panel__info">
+          <h3>Lật hình</h3>
+          <p>Lật hai thẻ mỗi lượt và tìm đủ 8 cặp giống nhau với ít lượt nhất.</p>
+          <dl class="score">
+            <div><dt>Lượt</dt><dd id="mem-moves">0</dd></div>
+            <div><dt>Cặp</dt><dd id="mem-pairs">0/8</dd></div>
+            <div><dt>Kỷ lục</dt><dd id="mem-best">—</dd></div>
+          </dl>
+          <p class="status" id="mem-status" aria-live="polite">Lật thẻ bất kỳ để bắt đầu.</p>
+          <button class="btn btn--ghost" id="mem-reset">Xáo lại</button>
+        </div>
+        <div class="memory" id="memory" aria-label="Bộ thẻ"></div>
+      </div>
+    </section>
+
+    <section class="section riddles" id="do-vui">
+      <div class="wrap riddles__grid">
+        <div class="head head--stack">
+          <p class="label">// 02 · Đố vui</p>
+          <h2>Nghĩ một chút <span class="glow">rồi lật thẻ.</span></h2>
+          <p class="muted">Câu đố mẹo quen thuộc, hợp để đố bạn bè hay cả nhà. Đoán trước rồi mới xem đáp án nhé.</p>
+          <p class="counter" id="riddle-count">Câu 1 / 12</p>
+        </div>
+        <div class="riddle-wrap">
+          <button class="riddle" id="riddle" aria-describedby="riddle-tip">
+            <span class="riddle__face riddle__front"><small>Câu hỏi</small><strong id="riddle-q"></strong></span>
+            <span class="riddle__face riddle__back"><small>Đáp án</small><strong id="riddle-a"></strong></span>
+          </button>
+          <p class="tip" id="riddle-tip">Bấm vào thẻ để lật</p>
+          <div class="actions">
+            <button class="btn btn--ghost" id="riddle-prev">← Câu trước</button>
+            <button class="btn" id="riddle-next">Câu tiếp →</button>
+            <button class="btn btn--ghost" id="riddle-rand">🎲 Ngẫu nhiên</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="ve">
+      <div class="head">
+        <p class="label">// 03 · Giới thiệu</p>
+        <h2>Một góc nhỏ <span class="glow">để nghỉ tay.</span></h2>
+      </div>
+      <div class="about">
+        <div class="card card--quote">
+          <p>“Giải trí không cần phức tạp. Một ván cờ, một câu đố, một tiếng cười là đủ để ngày dài nhẹ hơn.”</p>
+          <span>— Tống Hữu Huy</span>
+        </div>
+        <dl class="card facts">
+          <div><dt>Tên trang</dt><dd>HuuHuyDevIO</dd></div>
+          <div><dt>Người phụ trách</dt><dd>Tống Hữu Huy</dd></div>
+          <div><dt>Nội dung</dt><dd>Giải trí</dd></div>
+          <div><dt>Nơi thực hiện</dt><dd>Tam Kỳ, Việt Nam</dd></div>
+        </dl>
+        <div class="card faq">
+          <details><summary>Có cần đăng ký tài khoản không?</summary><p>Không. Mọi trò chơi mở là dùng được ngay.</p></details>
+          <details><summary>Có mất phí không?</summary><p>Không. Trang hoàn toàn miễn phí và không có quảng cáo.</p></details>
+          <details><summary>Kỷ lục được lưu ở đâu?</summary><p>Chỉ trong trình duyệt trên thiết bị của bạn. Không có gì được gửi lên máy chủ.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="lien-he">
+      <div class="contact">
+        <div class="contact__info">
+          <p class="label">// 04 · Liên hệ</p>
+          <h2>Gửi lời <span class="glow">chào.</span></h2>
+          <p class="muted">Muốn góp ý trò chơi, gửi thêm câu đố hay chỉ để chào hỏi? Cứ nhắn nhé.</p>
+          <ul class="contact__list">
+            <li><span>Người phụ trách</span>Tống Hữu Huy</li>
+            <li><span>Email</span><a href="mailto:ngan.bunny6@gmail.com">ngan.bunny6@gmail.com</a> <button class="copy" data-copy="ngan.bunny6@gmail.com">Sao chép</button></li>
+            <li><span>Địa chỉ</span>Khối Phố 3, An Xuân, Tam Kỳ - 560000, Việt Nam (VN)</li>
+          </ul>
+        </div>
+        <form class="contact__form" id="contact-form" data-mail="ngan.bunny6@gmail.com">
+          <label>Tên của bạn<input name="name" required autocomplete="name"></label>
+          <label>Tiêu đề<input name="subject" required></label>
+          <label>Lời nhắn<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit">Soạn email</button>
+          <p class="muted small">Nút này mở ứng dụng email trên máy bạn để gửi đi.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a href="#top" class="brand"><img src="favicon.svg" alt="" width="34" height="34"><span>HuuHuy<b>Dev</b>IO</span></a>
+        <address>Tống Hữu Huy<br>Khối Phố 3, An Xuân, Tam Kỳ - 560000, Việt Nam (VN)<br><a href="mailto:ngan.bunny6@gmail.com">ngan.bunny6@gmail.com</a></address>
+      </div>
+      <nav aria-label="Pháp lý">
+        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+        <a href="#top">Lên đầu trang ↑</a>
+      </nav>
+    </div>
+    <p class="wrap footer__copy">© <span id="year">2026</span> HuuHuyDevIO · Giải trí</p>
+  </footer>
+</body>
+</html>
